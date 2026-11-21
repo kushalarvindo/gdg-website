@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   PURE MATERIAL YOU (MATERIAL 3 EXPRESSIVE) DYNAMIC COLOR SYSTEM
+   Explicit html.dark[data-seed="..."] specificity ensures Dark Mode NEVER
+   loses the CSS cascade to Light Mode seed selectors.
+   ============================================================================ */
+
+/* DEFAULT SEED: GOOGLE BLUE (#4285F4) — LIGHT */
+:root,
+html[data-seed="blue"] {
+  --md-sys-color-surface: #f7f9ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f0f4fc;
+  --md-sys-color-surface-container: #e8eef9;
+  --md-sys-color-surface-container-high: #dfe7f5;
+  --md-sys-color-surface-container-highest: #d6e0f0;
+  --md-sys-color-on-surface: #161b24;
+  --md-sys-color-on-surface-variant: #444b57;
+  --md-sys-color-primary: #1a66e8;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d6e3ff;
+  --md-sys-color-on-primary-container: #001b3f;
+  --md-sys-color-secondary-container: #d8e2f8;
+  --md-sys-color-on-secondary-container: #121c2c;
+  --md-sys-color-tertiary-container: #d4f2dd;
+  --md-sys-color-on-tertiary-container: #062111;
+  --md-sys-color-outline: #727987;
+  --md-sys-color-outline-variant: #c4cbda;
+  --md-sys-seed-hex: #4285f4;
+}
+
+/* SEED: GOOGLE GREEN (#34A853) — LIGHT */
+html[data-seed="green"] {
+  --md-sys-color-surface: #f5fbf6;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #edf6ee;
+  --md-sys-color-surface-container: #e5efe7;
+  --md-sys-color-surface-container-high: #dde9df;
+  --md-sys-color-surface-container-highest: #d4e2d7;
+  --md-sys-color-on-surface: #161d17;
+  --md-sys-color-on-surface-variant: #404a42;
+  --md-sys-color-primary: #146c2e;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #c4eed0;
+  --md-sys-color-on-primary-container: #00210a;
+  --md-sys-color-secondary-container: #d4e8d7;
+  --md-sys-color-on-secondary-container: #0f2013;
+  --md-sys-color-tertiary-container: #d6e3ff;
+  --md-sys-color-on-tertiary-container: #001b3f;
+  --md-sys-color-outline: #6f7a71;
+  --md-sys-color-outline-variant: #c0cbc2;
+  --md-sys-seed-hex: #34a853;
+}
+
+/* SEED: GOOGLE RED (#EA4335) — LIGHT */
+html[data-seed="red"] {
+  --md-sys-color-surface: #fff8f7;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fdf0ee;
+  --md-sys-color-surface-container: #f7e8e5;
+  --md-sys-color-surface-container-high: #f1dfdc;
+  --md-sys-color-surface-container-highest: #ead6d3;
+  --md-sys-color-on-surface: #231918;
+  --md-sys-color-on-surface-variant: #544341;
+  --md-sys-color-primary: #c5221f;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdad6;
+  --md-sys-color-on-primary-container: #410002;
+  --md-sys-color-secondary-container: #fdd8d3;
+  --md-sys-color-on-secondary-container: #2c1512;
+  --md-sys-color-tertiary-container: #feefc3;
+  --md-sys-color-on-tertiary-container: #261900;
+  --md-sys-color-outline: #857370;
+  --md-sys-color-outline-variant: #d9c3bf;
+  --md-sys-seed-hex: #ea4335;
+}
+
+/* SEED: GOOGLE YELLOW (#FBBC04) — LIGHT */
+html[data-seed="yellow"] {
+  --md-sys-color-surface: #fffbf2;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #faf2e3;
+  --md-sys-color-surface-container: #f3ead9;
+  --md-sys-color-surface-container-high: #ece2cf;
+  --md-sys-color-surface-container-highest: #e4d9c5;
+  --md-sys-color-on-surface: #1f1b13;
+  --md-sys-color-on-surface-variant: #4e4638;
+  --md-sys-color-primary: #7c5800;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdfa0;
+  --md-sys-color-on-primary-container: #271900;
+  --md-sys-color-secondary-container: #f3e0b8;
+  --md-sys-color-on-secondary-container: #251a04;
+  --md-sys-color-tertiary-container: #d6e3ff;
+  --md-sys-color-on-tertiary-container: #001b3f;
+  --md-sys-color-outline: #7f7667;
+  --md-sys-color-outline-variant: #d2c6b3;
+  --md-sys-seed-hex: #fbbc04;
+}
+
+/* ============================================================================
+   DARK MODE PALETTES — Higher specificity (html.dark[data-seed=...])
+   Calibrated tonal elevation steps for crisp separation on OLED & LCD screens
+   ============================================================================ */
+
+html.dark,
+html.dark[data-seed="blue"] {
+  --md-sys-color-surface: #0d1017;
+  --md-sys-color-surface-container-lowest: #080b10;
+  --md-sys-color-surface-container-low: #141923;
+  --md-sys-color-surface-container: #1b2230;
+  --md-sys-color-surface-container-high: #232c3d;
+  --md-sys-color-surface-container-highest: #2c364a;
+  --md-sys-color-on-surface: #edf1fa;
+  --md-sys-color-on-surface-variant: #b7c0d2;
+  --md-sys-color-primary: #9dc0ff;
+  --md-sys-color-on-primary: #002d63;
+  --md-sys-color-primary-container: #133b72;
+  --md-sys-color-on-primary-container: #dce8ff;
+  --md-sys-color-secondary-container: #2a364d;
+  --md-sys-color-on-secondary-container: #dbe5fa;
+  --md-sys-color-tertiary-container: #144428;
+  --md-sys-color-on-tertiary-container: #c7f3d5;
+  --md-sys-color-outline: #7e899e;
+  --md-sys-color-outline-variant: #313b4e;
+  --md-sys-seed-hex: #8ab4f8;
+}
+
+html.dark[data-seed="green"] {
+  --md-sys-color-surface: #0c120e;
+  --md-sys-color-surface-container-lowest: #070b08;
+  --md-sys-color-surface-container-low: #131b16;
+  --md-sys-color-surface-container: #1a241e;
+  --md-sys-color-surface-container-high: #222f27;
+  --md-sys-color-surface-container-highest: #2b3a31;
+  --md-sys-color-on-surface: #eaf3ec;
+  --md-sys-color-on-surface-variant: #b5c6ba;
+  --md-sys-color-primary: #7ee09a;
+  --md-sys-color-on-primary: #003915;
+  --md-sys-color-primary-container: #0f4e25;
+  --md-sys-color-on-primary-container: #ccf4d7;
+  --md-sys-color-secondary-container: #273e2e;
+  --md-sys-color-on-secondary-container: #d4ecd9;
+  --md-sys-color-tertiary-container: #133b72;
+  --md-sys-color-on-tertiary-container: #dce8ff;
+  --md-sys-color-outline: #7d8e82;
+  --md-sys-color-outline-variant: #2f3e34;
+  --md-sys-seed-hex: #81c995;
+}
+
+html.dark[data-seed="red"] {
+  --md-sys-color-surface: #150f0e;
+  --md-sys-color-surface-container-lowest: #0e0a09;
+  --md-sys-color-surface-container-low: #1e1615;
+  --md-sys-color-surface-container: #271d1c;
+  --md-sys-color-surface-container-high: #322524;
+  --md-sys-color-surface-container-highest: #3d2e2d;
+  --md-sys-color-on-surface: #f7eae8;
+  --md-sys-color-on-surface-variant: #d2bdb9;
+  --md-sys-color-primary: #ffada4;
+  --md-sys-color-on-primary: #600607;
+  --md-sys-color-primary-container: #7c1816;
+  --md-sys-color-on-primary-container: #ffe0dc;
+  --md-sys-color-secondary-container: #4d302d;
+  --md-sys-color-on-secondary-container: #ffdeda;
+  --md-sys-color-tertiary-container: #553d00;
+  --md-sys-color-on-tertiary-container: #ffefc4;
+  --md-sys-color-outline: #9b8480;
+  --md-sys-color-outline-variant: #4a3937;
+  --md-sys-seed-hex: #f28b82;
+}
+
+html.dark[data-seed="yellow"] {
+  --md-sys-color-surface: #14110b;
+  --md-sys-color-surface-container-lowest: #0d0b07;
+  --md-sys-color-surface-container-low: #1d1911;
+  --md-sys-color-surface-container: #262117;
+  --md-sys-color-surface-container-high: #312a1e;
+  --md-sys-color-surface-container-highest: #3c3426;
+  --md-sys-color-on-surface: #f4ece0;
+  --md-sys-color-on-surface-variant: #cdc1ae;
+  --md-sys-color-primary: #f7c24e;
+  --md-sys-color-on-primary: #3b2800;
+  --md-sys-color-primary-container: #593e00;
+  --md-sys-color-on-primary-container: #ffe3ab;
+  --md-sys-color-secondary-container: #473b23;
+  --md-sys-color-on-secondary-container: #f8e5bf;
+  --md-sys-color-tertiary-container: #133b72;
+  --md-sys-color-on-tertiary-container: #dce8ff;
+  --md-sys-color-outline: #968a77;
+  --md-sys-color-outline-variant: #473e30;
+  --md-sys-seed-hex: #fdd663;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* M3 Expressive Floating Toolbar Chrome — crisp frosted tint for floating navbars */
+.m3-floating-bar {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-high) 88%,
+    transparent
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* M3 Expressive State Layer subtle hover/press overlay */
+.m3-state-layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.m3-state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.m3-state-layer:hover::after {
+  opacity: 0.08;
+}
+
+.m3-state-layer:active::after {
+  opacity: 0.12;
+}
+
+
+/* High-translucency matte frosted cards (3px soft frost, zero glossy shine)
+   so background dot grid & firework ripples remain subtly visible underneath */
+.m3-glass-card {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 30%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+html.dark .m3-glass-card {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-low) 22%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.m3-glass-card-primary {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) 36%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+html.dark .m3-glass-card-primary {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) 28%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.m3-glass-card-tertiary {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-tertiary-container) 36%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+html.dark .m3-glass-card-tertiary {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-tertiary-container) 28%,
+    transparent
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* Smooth circular View Transition expanding from the Light/Dark or Seed button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+
+/* Mobile touch & horizontal chip scroll polish */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Material 3 Translucent Frosted-Glass Duotone Mac Cursor (fine-pointer desktop only) */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.m3-duotone-pointer {
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.32));
+}
+
+html.dark .m3-duotone-pointer {
+  filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.52));
+}
+
+/* Real optical frosted glass clipped cleanly to the exact Mac arrow polygon */
+.m3-pointer-glass-body {
+  clip-path: polygon(11.4% 8.6%, 81.5% 44.3%, 79.6% 51.1%, 52.1% 56.4%, 38.2% 82.1%, 31.8% 81.1%);
+  background-color: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+}
+
+html.dark .m3-pointer-glass-body {
+  background-color: rgba(16, 22, 34, 0.44);
+}
+
+/* Translucent duotone facets layered over the live blurred glass */
+.m3-pointer-facet-primary {
+  fill: color-mix(in srgb, var(--md-sys-color-primary) 72%, transparent);
+  transition: fill 180ms ease;
+}
+
+.m3-pointer-facet-secondary {
+  fill: color-mix(in srgb, var(--md-sys-color-on-surface) 24%, transparent);
+  transition: fill 180ms ease;
+}
+
+html.dark .m3-pointer-facet-secondary {
+  fill: color-mix(in srgb, var(--md-sys-color-on-surface) 18%, transparent);
+}
+
+.m3-duotone-pointer[data-interactive="true"] .m3-pointer-facet-primary {
+  fill: color-mix(in srgb, var(--md-sys-color-primary) 86%, transparent);
+}
+
+.m3-duotone-pointer[data-interactive="true"] .m3-pointer-facet-secondary {
+  fill: color-mix(in srgb, var(--md-sys-color-primary-container) 52%, transparent);
+}
+
+.m3-pointer-crease {
+  stroke: rgba(255, 255, 255, 0.55);
+}
+
+.m3-pointer-rim {
+  stroke: rgba(255, 255, 255, 0.95);
+}
+
+/* 4-color Google micro-dots bloom gently near tail on interactive hover */
+.m3-pointer-google-dots {
+  opacity: 0;
+  transform: scale(0.55);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-duotone-pointer[data-interactive="true"] .m3-pointer-google-dots {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Frosted trailing halo behind interactive hover */
+.m3-cursor-aura {
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@keyframes m3CursorTipPulse {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.15);
+  }
+}
+
+.m3-cursor-pulse {
+  border: 1.5px solid var(--md-sys-color-primary);
+}
+
+.m3-cursor-pulse-active {
+  animation: m3CursorTipPulse 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Prevent casual image drag-saving */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

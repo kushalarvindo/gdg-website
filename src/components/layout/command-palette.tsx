@@ -1,0 +1,226 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  Search,
+  Home,
+  CalendarDays,
+  Users,
+  Sun,
+  Moon,
+  Palette,
+  Sparkles,
+  ArrowRight,
+  X,
+} from "lucide-react";
+import { EVENTS } from "@/data/events";
+import {
+  useMaterialSeed,
+  type BgEffectMode,
+} from "@/components/layout/theme-provider";
+import type { GdgAccent } from "@/lib/utils";
+
+interface CommandItem {
+  id: string;
+  group: "Pages" | "Events" | "Theme & Canvas";
+  label: string;
+  hint?: string;
+  icon: React.ComponentType<{ className?: string }>;
+  action: () => void;
+}
+
+/**
+ * Material 3 Expressive Command Palette (⌘K / Ctrl+K) inspired by 21st.dev Command dialogs.
+ * Pure client-side navigation, event jumping, seed switching, and canvas controls.
+ */
+export function CommandPalette() {
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
+  const { setSeed, setBgEffect } = useMaterialSeed();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    const onOpenEvent = () => setOpen(true);
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("gdg-open-command", onOpenEvent);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("gdg-open-command", onOpenEvent);
+    };
+  }, []);
+
+  const items = useMemo<CommandItem[]>(() => {
+    const go = (path: string) => {
+      setOpen(false);
+      setQuery("");
+      router.push(path);
+    };
+
+    const pickSeed = (seed: GdgAccent) => {
+      setSeed(seed);
+      setOpen(false);
+    };
+
+    const pickBg = (mode: BgEffectMode) => {
+      setBgEffect(mode);
+      setOpen(false);
+    };
+
+    return [
+      { id: "nav-home", group: "Pages", label: "Go to Home", hint: "/", icon: Home, action: () => go("/") },
+      { id: "nav-events", group: "Pages", label: "Browse All Events", hint: "/events", icon: CalendarDays, action: () => go("/events") },
+      { id: "nav-team", group: "Pages", label: "Meet the Team", hint: "/team", icon: Users, action: () => go("/team") },
+      ...EVENTS.map((ev) => ({
+        id: `ev-${ev.slug}`,
+        group: "Events" as const,
+        label: ev.title,
+        hint: `${ev.dateLabel} · ${ev.track}`,
+        icon: CalendarDays,
+        action: () => go(`/events/${ev.slug}`),
+      })),
+      {
+        id: "theme-toggle",
+        group: "Theme & Canvas",
+        label: `Switch to ${resolvedTheme === "dark" ? "Light" : "Dark"} Mode`,
+        icon: resolvedTheme === "dark" ? Sun : Moon,
+        action: () => {
+          setTheme(resolvedTheme === "dark" ? "light" : "dark");
+          setOpen(false);
+        },
+      },
+      { id: "seed-blue", group: "Theme & Canvas", label: "Material You Seed: Google Blue", icon: Palette, action: () => pickSeed("blue") },
+      { id: "seed-green", group: "Theme & Canvas", label: "Material You Seed: Google Green", icon: Palette, action: () => pickSeed("green") },
+      { id: "seed-yellow", group: "Theme & Canvas", label: "Material You Seed: Google Yellow", icon: Palette, action: () => pickSeed("yellow") },
+      { id: "seed-red", group: "Theme & Canvas", label: "Material You Seed: Google Red", icon: Palette, action: () => pickSeed("red") },
+      { id: "bg-dots", group: "Theme & Canvas", label: "Canvas Background: Fractal Dots", icon: Sparkles, action: () => pickBg("dots") },
+      { id: "bg-topo", group: "Theme & Canvas", label: "Canvas Background: Topographic Contour", icon: Sparkles, action: () => pickBg("topo") },
+      { id: "bg-field", group: "Theme & Canvas", label: "Canvas Background: Kinetic Vector Field", icon: Sparkles, action: () => pickBg("field") },
+      { id: "bg-waves", group: "Theme & Canvas", label: "Canvas Background: Topographic Waves", icon: Sparkles, action: () => pickBg("waves") },
+    ];
+  }, [router, resolvedTheme, setTheme, setSeed, setBgEffect]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (i) =>
+        i.label.toLowerCase().includes(q) ||
+        (i.hint && i.hint.toLowerCase().includes(q)) ||
+        i.group.toLowerCase().includes(q)
+    );
+  }, [items, query]);
+
+  const groups: CommandItem["group"][] = ["Pages", "Events", "Theme & Canvas"];
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick command palette"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl overflow-hidden rounded-[28px] border border-m3-outline-variant bg-m3-surface-high text-m3-on-surface shadow-2xl"
+          >
+            <div className="flex items-center gap-3 border-b border-m3-outline-variant px-5 py-4">
+              <Search className="h-4 w-4 text-m3-primary" aria-hidden="true" />
+              <input
+                type="text"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Jump to an event, page, colour seed, or background..."
+                className="w-full bg-transparent text-sm font-medium text-m3-on-surface placeholder:text-m3-on-surface-variant focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close command palette"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-m3-surface-container text-m3-on-surface-variant hover:text-m3-on-surface"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="max-h-[55vh] overflow-y-auto p-3">
+              {filtered.length === 0 ? (
+                <p className="py-10 text-center text-sm text-m3-on-surface-variant">
+                  No matching commands or sessions.
+                </p>
+              ) : (
+                groups.map((group) => {
+                  const groupItems = filtered.filter((i) => i.group === group);
+                  if (groupItems.length === 0) return null;
+                  return (
+                    <div key={group} className="mb-3 last:mb-0">
+                      <p className="px-3 pb-1.5 pt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-m3-on-surface-variant">
+                        {group}
+                      </p>
+                      <ul className="space-y-1">
+                        {groupItems.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <li key={item.id}>
+                              <button
+                                type="button"
+                                onClick={item.action}
+                                className="m3-state-layer flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-semibold text-m3-on-surface transition-colors hover:bg-m3-secondary-container hover:text-m3-on-secondary-container"
+                              >
+                                <span className="flex min-w-0 items-center gap-3">
+                                  <Icon
+                                    className="h-4 w-4 shrink-0 text-m3-primary"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="truncate">{item.label}</span>
+                                </span>
+                                {item.hint ? (
+                                  <span className="shrink-0 font-mono text-[11px] opacity-70">
+                                    {item.hint}
+                                  </span>
+                                ) : (
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 shrink-0 opacity-60"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
