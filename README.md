@@ -5,7 +5,6 @@ A responsive web application built for the **Interface Unlocked – UI Design Ch
 The project implements a tactile, accessible design system inspired by Google’s **Material 3 Expressive** and **Material You** guidelines, complete with live dynamic tonal color switching, spring physics, and an interactive canvas backdrop.
 
 > **Live Demo:** [https://kushal-arvind-gdg.vercel.app/](https://kushal-arvind-gdg.vercel.app/)  
-> **GitHub Pages:** [https://kushalarvindo.github.io/gdg-website/](https://kushalarvindo.github.io/gdg-website/)  
 > **Walkthrough Video:** _[Drive link to be attached before final review]_
 
 ---
