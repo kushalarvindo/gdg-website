@@ -27,7 +27,7 @@ export const LATEST_RECAP = {
       caption: "Three rapid-fire rounds testing hallucination spotting and human vs. AI writing.",
       accent: "yellow",
       image:
-        "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=840&q=75",
       alt: "Students listening to an interactive AI arena session in a campus auditorium",
     },
     {
@@ -38,7 +38,7 @@ export const LATEST_RECAP = {
       caption: "Squads paired up around laptops to clear branching and rebase levels together.",
       accent: "green",
       image:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=840&q=75",
       alt: "Small group of student developers collaborating over laptops",
     },
     {
@@ -49,7 +49,7 @@ export const LATEST_RECAP = {
       caption: "Teams budgeted 120 virtual DevCoins across AI and web tools before pitching live.",
       accent: "blue",
       image:
-        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=840&q=75",
       alt: "Designers and engineers sketching architecture plans on a desk",
     },
     {
@@ -60,7 +60,7 @@ export const LATEST_RECAP = {
       caption: "Three-minute live ideathon showcases with instant mentor feedback.",
       accent: "red",
       image:
-        "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=840&q=75",
       alt: "Developer presenting a live project demo to peers",
     },
   ] satisfies RecapPhoto[],

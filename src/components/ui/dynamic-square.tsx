@@ -80,13 +80,13 @@ export function DynamicSquare({
 }
 
 function DecorativeTilesBackground() {
-  const totalTiles = 96; // 8 cols × 12 rows covering 100% height smoothly
+  const totalTiles = 35; // 5 cols × 7 rows for low paint cost & clean rhythm
   const animationDuration = 10;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 grid select-none grid-cols-8 grid-rows-12"
+      className="pointer-events-none absolute inset-0 z-10 grid select-none grid-cols-5 grid-rows-7"
       style={{
         maskImage:
           "radial-gradient(ellipse 85% 75% at 85% 18%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.22) 58%, transparent 100%)",

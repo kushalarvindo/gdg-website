@@ -60,6 +60,8 @@ export function FractalDotGrid() {
       targetX: -9999,
       targetY: -9999,
       active: false,
+      lastMoveAt: 0,
+      energy: 0,
     };
     let ripples: Ripple[] = [];
 
@@ -127,6 +129,12 @@ export function FractalDotGrid() {
 
     // --- 1. BATCHED FRACTAL DOTS + SUBTLE AUTONOMOUS FIREWORKS (DEFAULT) ---
     const renderDots = (now: number) => {
+      const idleMs = now - pointer.lastMoveAt;
+      const targetEnergy = pointer.active && idleMs < 10000 ? 1 : 0;
+      pointer.energy +=
+        (targetEnergy - pointer.energy) * (targetEnergy > pointer.energy ? 0.14 : 0.025);
+      if (pointer.energy < 0.004 && targetEnergy === 0) pointer.energy = 0;
+
       const spacing = width < 640 ? 34 : 30;
       const time = now * 0.0011;
       const influenceRadius = 165;
@@ -150,15 +158,15 @@ export function FractalDotGrid() {
           let accentColor: string | null = null;
           let accentStrength = 0;
 
-          // Pointer proximity wave
-          if (pointer.active) {
+          // Pointer proximity wave (smoothly dims back into resting dots after 10s idle)
+          if (pointer.energy > 0.01) {
             const dx = x - pointer.x;
             const dy = y - pointer.y;
             const distSq = dx * dx + dy * dy;
             if (distSq < influenceSq) {
               const dist = Math.sqrt(distSq);
               const t = 1 - dist / influenceRadius;
-              const eased = t * t * (3 - 2 * t);
+              const eased = t * t * (3 - 2 * t) * pointer.energy;
               radius += eased * 2.1;
               if (dist > 1) {
                 offsetX += (dx / dist) * eased * 5;
@@ -330,16 +338,24 @@ export function FractalDotGrid() {
       ctx.globalAlpha = 1;
     };
 
-    // --- 3. BATCHED KINETIC VECTOR FIELD ---
+    // --- 3. BATCHED KINETIC VECTOR FIELD (Desktop + Mobile Autonomous Flow) ---
     const renderVectorField = (now: number) => {
-      const spacing = 36;
+      const isMobile = width < 640;
+      const spacing = isMobile ? 32 : 36;
       const time = now * 0.001;
-      const influenceRadius = 210;
+      const influenceRadius = isMobile ? 165 : 210;
       ctx.lineCap = "round";
 
+      // Autonomous gently drifting magnetic focal point so mobile (no hover) stays alive
+      const autoX = width * (0.5 + 0.34 * Math.sin(time * 0.55));
+      const autoY = height * (0.5 + 0.32 * Math.cos(time * 0.42));
+      const pointerFresh = pointer.active && now - pointer.lastMoveAt < 10000;
+      const focalX = pointerFresh ? pointer.x : autoX;
+      const focalY = pointerFresh ? pointer.y : autoY;
+
       ctx.strokeStyle = colors.baseColor;
-      ctx.globalAlpha = colors.isDark ? 0.42 : 0.36;
-      ctx.lineWidth = 1.25;
+      ctx.globalAlpha = colors.isDark ? 0.56 : 0.44;
+      ctx.lineWidth = isMobile ? 1.45 : 1.35;
       ctx.beginPath();
 
       const accentSegs: number[] = [];
@@ -347,21 +363,19 @@ export function FractalDotGrid() {
       for (let y = spacing / 2; y < height; y += spacing) {
         for (let x = spacing / 2; x < width; x += spacing) {
           let angle =
-            Math.sin(x * 0.008 + time) * Math.cos(y * 0.008 - time) * 1.1;
-          let length = 8;
+            Math.sin(x * 0.008 + time) * Math.cos(y * 0.008 - time) * 1.15;
+          let length = isMobile ? 10 : 9;
           let useAccent = false;
 
-          if (pointer.active) {
-            const dx = pointer.x - x;
-            const dy = pointer.y - y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < influenceRadius) {
-              const t = 1 - dist / influenceRadius;
-              const eased = t * t * (3 - 2 * t);
-              angle = Math.atan2(dy, dx);
-              length = 8 + eased * 10;
-              if (eased > 0.22) useAccent = true;
-            }
+          const dx = focalX - x;
+          const dy = focalY - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < influenceRadius) {
+            const t = 1 - dist / influenceRadius;
+            const eased = t * t * (3 - 2 * t);
+            angle = Math.atan2(dy, dx);
+            length = (isMobile ? 10 : 9) + eased * 10;
+            if (eased > 0.2) useAccent = true;
           }
 
           const half = length / 2;
@@ -379,8 +393,8 @@ export function FractalDotGrid() {
 
       if (accentSegs.length > 0) {
         ctx.strokeStyle = colors.accentColor;
-        ctx.globalAlpha = 0.78;
-        ctx.lineWidth = 1.9;
+        ctx.globalAlpha = pointer.active ? 0.82 : 0.68;
+        ctx.lineWidth = 2.0;
         ctx.beginPath();
         for (let i = 0; i < accentSegs.length; i += 4) {
           ctx.moveTo(accentSegs[i], accentSegs[i + 1]);
@@ -515,9 +529,11 @@ export function FractalDotGrid() {
         pointer.y = e.clientY;
       }
       pointer.active = true;
+      pointer.lastMoveAt = performance.now();
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      pointer.lastMoveAt = performance.now();
       if (!prefersReducedMotion) {
         ripples.push({
           x: e.clientX,

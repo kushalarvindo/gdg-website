@@ -112,6 +112,7 @@ export default async function EventDetailPage({
 
           <div className="relative min-h-[260px] bg-m3-surface-highest lg:col-span-5">
             <img
+            decoding="async"
               src={event.image}
               alt={event.imageAlt}
               className="h-full w-full object-cover"

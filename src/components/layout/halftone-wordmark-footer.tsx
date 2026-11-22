@@ -190,7 +190,7 @@ export function HalftoneWordmarkFooter() {
       m.fillText(word, startX, baselineY);
       const img = m.getImageData(0, 0, w, h).data;
 
-      const gap = w < 640 ? 5.5 : 7;
+      const gap = w < 640 ? 4.3 : 7;
       const cols = Math.ceil(w / gap);
       const rows = Math.ceil(h / gap);
       const tmp: number[] = [];
@@ -494,14 +494,14 @@ export function HalftoneWordmarkFooter() {
         </div>
 
         {/* Hairline Rule with Credit & Back to Top */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-m3-outline-variant pt-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-m3-outline-variant pt-4 font-mono text-[11px] uppercase tracking-[0.14em] sm:flex-row sm:items-center sm:gap-4 sm:tracking-[0.16em]">
           <span className="font-bold text-m3-on-surface-variant">
             Designed &amp; built by Kushal Arvind O :)
           </span>
           <button
             type="button"
             onClick={toTop}
-            className="cursor-pointer font-bold text-m3-on-surface transition-colors hover:text-m3-primary"
+            className="inline-flex cursor-pointer items-center rounded-full border border-m3-outline-variant bg-m3-surface-lowest px-3.5 py-1.5 font-bold text-m3-on-surface transition-colors hover:border-m3-primary hover:text-m3-primary sm:border-transparent sm:bg-transparent sm:p-0"
           >
             Back to top ↑
           </button>
@@ -511,7 +511,7 @@ export function HalftoneWordmarkFooter() {
       {/* Crisp Non-Overlapping Precision Micro-Dot Wordmark Stage */}
       <div
         ref={stageRef}
-        className="relative mx-auto mt-2 h-[145px] w-full max-w-6xl cursor-pointer px-4 sm:h-[195px] lg:h-[235px]"
+        className="relative mx-auto mt-4 h-[108px] w-full max-w-6xl cursor-pointer px-3 sm:mt-2 sm:h-[190px] sm:px-4 lg:h-[235px]"
         aria-label="GDG RVCE interactive halftone wordmark"
       >
         <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />

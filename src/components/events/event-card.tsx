@@ -36,6 +36,7 @@ export function EventCard({ event, onQuickPeek }: EventCardProps) {
       <Link href={`/events/${event.slug}`} className="flex flex-1 flex-col">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-m3-surface-highest">
           <img
+            decoding="async"
             src={event.image}
             alt={event.imageAlt}
             loading="lazy"
@@ -82,7 +83,7 @@ export function EventCard({ event, onQuickPeek }: EventCardProps) {
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col space-y-3 p-5 sm:p-6">
+        <div className="flex flex-1 flex-col space-y-2.5 p-4 sm:space-y-3 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <span
               className={cn(
@@ -121,7 +122,7 @@ export function EventCard({ event, onQuickPeek }: EventCardProps) {
       </Link>
 
       {/* Clean In-Flow Footer: Logistics + Action Row (Zero overlap ever) */}
-      <div className="mt-auto space-y-3 border-t border-m3-outline-variant px-5 py-4 sm:px-6">
+      <div className="mt-auto space-y-3 border-t border-m3-outline-variant px-4 py-3.5 sm:px-6 sm:py-4">
         <div className="space-y-1.5 font-mono text-xs text-m3-on-surface-variant">
           <div className="flex items-center gap-2">
             <Calendar

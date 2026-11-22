@@ -147,12 +147,12 @@ export function EventsDirectory() {
   const viewKey = `${viewMode}-${status}-${track}-${series}`;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* 1. Always-Mounted Spotlight Banner (never unmounts on filter click, preventing page jump!) */}
       {featuredNext && (
         <SpotlightCard className="m3-glass-card-primary relative overflow-hidden rounded-[32px] border border-m3-outline-variant text-m3-on-primary-container">
           <div className="grid lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-7">
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-m3-primary px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-m3-on-primary">
@@ -212,6 +212,7 @@ export function EventsDirectory() {
             {/* Perforated Visual Stub */}
             <div className="relative min-h-[200px] border-t border-dashed border-m3-outline-variant lg:col-span-5 lg:border-l lg:border-t-0">
               <img
+            decoding="async"
                 src={featuredNext.image}
                 alt={featuredNext.imageAlt}
                 className="h-full w-full object-cover"
@@ -233,7 +234,7 @@ export function EventsDirectory() {
       )}
 
       {/* 2. M3 Filter & View Control Deck */}
-      <div className="m3-glass-card rounded-[28px] border border-m3-outline-variant p-5 sm:p-6">
+      <div className="m3-glass-card rounded-[24px] border border-m3-outline-variant p-4 sm:rounded-[28px] sm:p-6">
         {/* Top Row: Search + Status Segmented + 3-Way View Switcher */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
@@ -451,7 +452,7 @@ export function EventsDirectory() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="grid items-stretch gap-7 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid items-stretch gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3"
             >
               {filteredEvents.map((event) => (
                 <EventCard

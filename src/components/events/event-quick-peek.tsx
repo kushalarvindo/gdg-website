@@ -82,7 +82,7 @@ export function EventQuickPeek({ event, onClose }: EventQuickPeekProps) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 40, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
-            className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[32px] border-t border-m3-outline-variant bg-m3-surface text-m3-on-surface shadow-2xl sm:h-dvh sm:max-h-dvh sm:max-w-lg sm:rounded-l-[32px] sm:rounded-tr-none sm:border-l sm:border-t-0"
+            className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[32px] border-t border-m3-outline-variant m3-glass-drawer text-m3-on-surface shadow-2xl sm:h-dvh sm:max-h-dvh sm:max-w-lg sm:rounded-l-[32px] sm:rounded-tr-none sm:border-l sm:border-t-0"
           >
             {/* Mobile Drag Handle */}
             <div
@@ -93,6 +93,7 @@ export function EventQuickPeek({ event, onClose }: EventQuickPeekProps) {
             {/* Header Image + Close */}
             <div className="relative h-44 shrink-0 overflow-hidden bg-m3-surface-highest sm:h-48">
               <img
+            decoding="async"
                 src={event.image}
                 alt={event.imageAlt}
                 className="h-full w-full object-cover"
@@ -128,7 +129,7 @@ export function EventQuickPeek({ event, onClose }: EventQuickPeekProps) {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6 sm:px-7">
+            <div className="m3-thin-scroll flex-1 space-y-6 overflow-y-auto px-5 py-6 sm:px-7">
               <div>
                 <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-m3-primary">
                   {event.code} ·{" "}

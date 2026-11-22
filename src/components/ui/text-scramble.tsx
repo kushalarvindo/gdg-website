@@ -14,7 +14,7 @@ interface TextScrambleProps {
   replayOnHover?: boolean;
   /**
    * "mount" — plays once on mount
-   * "view"  — plays on first visibility AND whenever transitioning from off-screen back into view
+   * "view"  — plays on first visibility (and re-entry on desktop; once on mobile for 60fps)
    * "hover" — plays only on hover/replayKey
    */
   trigger?: "mount" | "view" | "hover";
@@ -22,13 +22,14 @@ interface TextScrambleProps {
 }
 
 /**
- * Case-aware character decoder that preserves punctuation and letter case so
- * proportional event titles decode smoothly without line-wrap jitter.
+ * Zero-Reflow Case-Aware TextScramble:
+ * Uses an invisible layout-locking clone of the final text so proportional fonts
+ * NEVER change line count or height mid-scramble (eliminates all mobile UI shudder!).
  */
 export function TextScramble({
   children,
   className,
-  durationMs = 460,
+  durationMs = 440,
   replayOnHover = false,
   trigger = "mount",
   replayKey = 0,
@@ -50,9 +51,18 @@ export function TextScramble({
     const start = performance.now();
     const target = children;
     const len = target.length;
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const frameInterval = isMobile ? 42 : 28;
+    let lastDraw = 0;
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / durationMs);
+      if (progress < 1 && now - lastDraw < frameInterval) {
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
+
       const locked = Math.floor(progress * len);
       let next = "";
       for (let i = 0; i < len; i++) {
@@ -62,7 +72,7 @@ export function TextScramble({
         } else {
           const isLower = ch >= "a" && ch <= "z";
           const pool = isLower ? LOWER_CHARS : UPPER_CHARS;
-          next += pool[(i * 7 + Math.floor(now / 32)) % pool.length];
+          next += pool[(i * 7 + Math.floor(now / 36)) % pool.length];
         }
       }
       setDisplay(next);
@@ -76,7 +86,6 @@ export function TextScramble({
     rafRef.current = window.requestAnimationFrame(tick);
   }, [children, durationMs, prefersReducedMotion]);
 
-  // Mount or repeatable IntersectionObserver view trigger (off-screen -> visible)
   useEffect(() => {
     setDisplay(children);
     wasVisibleRef.current = false;
@@ -88,6 +97,8 @@ export function TextScramble({
 
     if (trigger === "view" && rootRef.current) {
       const el = rootRef.current;
+      const isMobile = window.innerWidth < 640;
+
       const io = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
@@ -96,8 +107,11 @@ export function TextScramble({
             if (!wasVisibleRef.current) {
               wasVisibleRef.current = true;
               runScramble();
+              if (isMobile) {
+                io.disconnect();
+              }
             }
-          } else {
+          } else if (!isMobile) {
             wasVisibleRef.current = false;
           }
         },
@@ -113,7 +127,6 @@ export function TextScramble({
     return () => window.cancelAnimationFrame(rafRef.current);
   }, [children, trigger, runScramble]);
 
-  // External replayKey trigger (optional)
   useEffect(() => {
     if (replayKey !== lastReplayKeyRef.current) {
       lastReplayKeyRef.current = replayKey;
@@ -126,10 +139,20 @@ export function TextScramble({
   return (
     <span
       ref={rootRef}
-      className={className}
+      className={`relative inline-block ${className ?? ""}`}
       onMouseEnter={replayOnHover ? runScramble : undefined}
     >
-      <span aria-hidden="true">{display}</span>
+      {/* Invisible layout anchor locks exact final height & width — zero reflow shudder */}
+      <span aria-hidden="true" className="invisible select-none">
+        {children}
+      </span>
+      {/* Visible animated text clipped strictly to the locked box */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {display}
+      </span>
       <span className="sr-only">{children}</span>
     </span>
   );

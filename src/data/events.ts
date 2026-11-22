@@ -78,7 +78,7 @@ export const EVENTS: GdgEvent[] = [
       "Mysore Road, Bengaluru · Ground Floor Main Hall (Power strips & campus Wi-Fi provided)",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=840&q=75",
     imageAlt:
       "Developers gathered in a brightly lit auditorium for a technical workshop",
     highlights: [
@@ -170,7 +170,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Open session for all GDG RVCE chapter members",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Laptop displaying a modern web interface design workspace",
     highlights: [
       "Live demos of shortlisted Home, Events, and Team builds",
@@ -236,7 +236,7 @@ export const EVENTS: GdgEvent[] = [
       "CSE Block, 2nd Floor · Live stream link sent via chapter announcement",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Abstract glowing global network representing cloud infrastructure",
     highlights: [
       "Zero-downtime traffic splitting on Cloud Run",
@@ -304,7 +304,7 @@ export const EVENTS: GdgEvent[] = [
       "ISE Block, 3rd Floor · Android Studio pre-installed on lab workstations",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Mobile app interface design prototype on a smartphone screen",
     highlights: [
       "Material 3 Expressive spring tokens in Compose",
@@ -371,7 +371,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · Club Showcase Day 2026 Opening Slot",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Abstract neural network lights symbolizing AI and human reasoning",
     highlights: [
       "Round 1: Human vs. AI text, synthetic image defect spotting, and hallucination checks",
@@ -436,7 +436,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · Club Showcase Day 2026 Slot 3",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Students sketching system architecture diagrams during a team challenge",
     highlights: [
       "120 virtual DevCoin economy across 4 premium and 4 standard developer tools",
@@ -501,7 +501,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · Club Showcase Day 2026 Slot 2",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Terminal screen with clean Git branching graph and code editor",
     highlights: [
       "Beginner-friendly tour of repositories, issues, forks, and pull requests",
@@ -561,7 +561,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · DevSprint '26 Finale",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Security audit code inspection on a dark developer workstation",
     highlights: [
       "Live teardown of leaked secrets in Git history & clean remediation with git rm --cached",
@@ -626,7 +626,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · DevSprint '26 Session 3",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Student team pitching a live prototype to peers and mentors",
     highlights: [
       "Research framework for scoping high-impact problem statements",
@@ -684,7 +684,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · DevSprint '26 Session 2",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=840&q=75",
     imageAlt: "UI wireframes and design system sketches on a collaborative desk",
     highlights: [
       "Phase 1: Configuring safe Allow/Deny execution baselines",
@@ -744,7 +744,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed overnight flagship · Preceded by a B2B/B2C product workshop",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Developers collaborating overnight at glowing hackathon tables",
     highlights: [
       "12-hour continuous build sprint with midnight architecture check-ins",
@@ -816,7 +816,7 @@ export const EVENTS: GdgEvent[] = [
     venueDetail: "Completed session · Proposal templates archived in chapter docs",
     registrationUrl: "https://gdg.community.dev/",
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=840&q=75",
     imageAlt: "Students collaborating around laptops during an open source clinic",
     highlights: [
       "Real-time walkthrough of finding good-first-issues in active repositories",

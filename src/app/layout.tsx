@@ -32,6 +32,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gdg-rvce.vercel.app"),
   title: {
     default: "GDG on Campus · RV College of Engineering",
     template: "%s · GDG on Campus RVCE",
@@ -66,6 +67,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen bg-transparent font-sans text-m3-on-surface antialiased selection:bg-m3-primary-container selection:text-m3-on-primary-container">
         <ThemeProvider>
           <SiteGuard />

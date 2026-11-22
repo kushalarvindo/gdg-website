@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
-      <header className="mb-10 max-w-3xl space-y-4">
+    <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6 sm:pb-16 sm:pt-14">
+      <header className="mb-7 max-w-3xl space-y-3 sm:mb-10 sm:space-y-4">
         <span className="inline-flex items-center gap-2 rounded-full bg-m3-secondary-container px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-m3-on-secondary-container">
           <M3CloverMark className="h-3.5 w-3.5" />
           <TextScramble replayOnHover>

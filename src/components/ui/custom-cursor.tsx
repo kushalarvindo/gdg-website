@@ -20,14 +20,40 @@ export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!finePointer.matches || reducedMotion.matches) {
-      return;
+    const checkDesktopFine = () =>
+      finePointer.matches && !reducedMotion.matches && window.innerWidth >= 768;
+
+    const disableNow = () => {
+      document.documentElement.classList.remove("has-custom-cursor");
+      setEnabled(false);
+    };
+
+    if (!checkDesktopFine()) {
+      disableNow();
+    } else {
+      setEnabled(true);
     }
 
-    setEnabled(true);
+    const onEnvChange = () => {
+      if (!checkDesktopFine()) {
+        disableNow();
+      } else {
+        setEnabled(true);
+      }
+    };
+
+    finePointer.addEventListener("change", onEnvChange);
+    window.addEventListener("resize", onEnvChange, { passive: true });
+
+    if (!checkDesktopFine()) {
+      return () => {
+        finePointer.removeEventListener("change", onEnvChange);
+        window.removeEventListener("resize", onEnvChange);
+      };
+    }
 
     let visible = false;
     let interactive = false;
@@ -107,17 +133,26 @@ export function CustomCursor() {
       visible = false;
     };
 
+    const onTouchStart = () => {
+      visible = false;
+      disableNow();
+    };
+
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mousedown", onMouseDown, { passive: true });
     window.addEventListener("mouseup", onMouseUp, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      finePointer.removeEventListener("change", onEnvChange);
+      window.removeEventListener("resize", onEnvChange);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
+      window.removeEventListener("touchstart", onTouchStart);
       document.removeEventListener("mouseleave", onMouseLeave);
       document.documentElement.classList.remove("has-custom-cursor");
     };
@@ -128,7 +163,7 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[9999] hidden overflow-hidden md:block"
     >
       {/* Compact 20px frosted trailing halo that blooms gently over links & buttons */}
       <div

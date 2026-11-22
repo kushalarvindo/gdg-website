@@ -137,7 +137,8 @@ export function CommandPalette() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+          style={{ zIndex: 950 }}
+          className="fixed inset-0 flex items-start justify-center bg-black/55 px-4 pt-[11vh] backdrop-blur-[4px]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -145,7 +146,7 @@ export function CommandPalette() {
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-[28px] border border-m3-outline-variant bg-m3-surface-high text-m3-on-surface shadow-2xl"
+            className="m3-glass-modal w-full max-w-xl overflow-hidden rounded-[28px] border border-m3-outline-variant text-m3-on-surface shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
           >
             <div className="flex items-center gap-3 border-b border-m3-outline-variant px-5 py-4">
               <Search className="h-4 w-4 text-m3-primary" aria-hidden="true" />
@@ -167,7 +168,7 @@ export function CommandPalette() {
               </button>
             </div>
 
-            <div className="max-h-[55vh] overflow-y-auto p-3">
+            <div className="m3-thin-scroll max-h-[52vh] overflow-y-auto p-3">
               {filtered.length === 0 ? (
                 <p className="py-10 text-center text-sm text-m3-on-surface-variant">
                   No matching commands or sessions.
@@ -217,6 +218,23 @@ export function CommandPalette() {
                   );
                 })
               )}
+            </div>
+
+            {/* Minimal Keyboard Hint Footer */}
+            <div className="flex items-center justify-between border-t border-m3-outline-variant px-5 py-2.5 font-mono text-[10px] font-semibold text-m3-on-surface-variant">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4285F4]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FBBC04]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" />
+                <span className="ml-1 uppercase tracking-wider">Quick Jump</span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <kbd className="rounded-md border border-m3-outline-variant bg-m3-surface-lowest px-1.5 py-0.5 text-[10px]">
+                  ESC
+                </kbd>
+                <span>to close</span>
+              </span>
             </div>
           </motion.div>
         </motion.div>
