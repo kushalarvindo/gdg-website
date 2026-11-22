@@ -14,7 +14,16 @@ const securityHeaders = [
   },
 ];
 
+const isGithubActions = process.env.GITHUB_ACTIONS === "true";
+const basePath = isGithubActions ? "/gdg-website" : "";
+
 const nextConfig: NextConfig = {
+  // When building for GitHub Pages static export:
+  output: isGithubActions ? "export" : undefined,
+  basePath: isGithubActions ? basePath : undefined,
+  assetPrefix: isGithubActions ? basePath : undefined,
+  trailingSlash: isGithubActions ? true : false,
+
   // Never ship readable source maps to production browsers
   productionBrowserSourceMaps: false,
   // Hide X-Powered-By: Next.js fingerprinting header
@@ -26,6 +35,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -33,14 +43,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
-  },
+  ...(isGithubActions
+    ? {}
+    : {
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;
