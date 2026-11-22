@@ -764,6 +764,13 @@ export function TeamLanyardRail({
     setPlaying(autoplay);
   }, [autoplay]);
 
+  React.useEffect(() => {
+    if (activeProp === undefined) setInnerActive(null);
+    if (flippedProp === undefined) setInnerFlipped(null);
+    live.current.carouselIndex = 0;
+    pointer.current.swipe = 0;
+  }, [items, activeProp, flippedProp]);
+
   React.useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;

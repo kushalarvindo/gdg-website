@@ -110,9 +110,8 @@ export function TeamDirectory() {
         </button>
       </div>
 
-      {/* Interactive Physics Lanyard Rail */}
+      {/* Interactive Physics Lanyard Rail (single persistent instance — never duplicates) */}
       <TeamLanyardRail
-        key={selectedVertical}
         items={lanyardItems}
         eyebrow="Chapter Leads · Sample Roster"
         heading="The Crew Behind GDG RVCE"
@@ -123,7 +122,7 @@ export function TeamDirectory() {
       {/* Full M3 Portrait Cards Directory Below */}
       {showCardsGrid && (
         <motion.div
-          key={selectedVertical}
+          key={`grid-${selectedVertical}`}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
