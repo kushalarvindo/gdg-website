@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
+import { ResilientImage } from "@/components/ui/resilient-image";
 
 export interface HoverPreviewMeta {
   title: string;
@@ -47,6 +48,7 @@ export function HoverPreviewTrigger({
     const cardW = 264;
     const cardH = 224;
     const gap = 18;
+    const topClearance = 76; // Clears sticky floating navbar
 
     let x = clientX - cardW / 2;
     let y = clientY - cardH - gap;
@@ -55,8 +57,8 @@ export function HoverPreviewTrigger({
       x = window.innerWidth - cardW - 16;
     }
     if (x < 16) x = 16;
-    if (y < 16) {
-      y = clientY + gap;
+    if (y < topClearance) {
+      y = Math.min(window.innerHeight - cardH - 16, clientY + gap);
     }
 
     setPos({ x, y });
@@ -118,10 +120,11 @@ export function HoverPreviewTrigger({
           >
             <div className="m3-glass-drawer overflow-hidden rounded-[22px] border border-m3-outline-variant p-2 text-m3-on-surface shadow-[0_20px_48px_rgba(0,0,0,0.42)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-m3-surface-highest">
-                <img
+                <ResilientImage
                   src={preview.image}
                   alt=""
                   decoding="async"
+                  fallbackLabel={preview.badge || preview.title}
                   className="h-full w-full object-cover"
                 />
                 {preview.badge && (

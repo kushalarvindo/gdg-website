@@ -172,6 +172,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [studioOpen, setStudioOpen] = useState(false);
   const controlsRef = useRef<HTMLDivElement | null>(null);
+  const brushBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -184,23 +185,29 @@ export function Navbar() {
     setMounted(true);
   }, []);
 
-  // On mobile (<768px), tapping outside closes the tray; on desktop it stays open until X is clicked (or Esc)
+  // Close the studio tray when clicking outside, pressing Escape, or opening ⌘K
   useEffect(() => {
     if (!studioOpen) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (window.innerWidth >= 768) return;
       if (controlsRef.current && !controlsRef.current.contains(e.target as Node)) {
         setStudioOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setStudioOpen(false);
+      if (e.key === "Escape") {
+        setStudioOpen(false);
+        brushBtnRef.current?.focus();
+      }
     };
+    const onOpenCommand = () => setStudioOpen(false);
+
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("gdg-open-command", onOpenCommand);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("gdg-open-command", onOpenCommand);
     };
   }, [studioOpen]);
 
@@ -313,6 +320,8 @@ export function Navbar() {
             <button
               type="button"
               onClick={openCommandPalette}
+              aria-hidden={studioOpen || undefined}
+              tabIndex={studioOpen ? -1 : undefined}
               aria-label="Open quick command palette (Ctrl+K or Command+K)"
               title="Quick Jump (⌘K)"
               className={cn(
@@ -326,6 +335,7 @@ export function Navbar() {
 
             {/* Single Duotone Paintbrush Trigger — stays open until re-clicked or tap outside */}
             <button
+              ref={brushBtnRef}
               type="button"
               onClick={() => setStudioOpen((v) => !v)}
               aria-expanded={studioOpen}
