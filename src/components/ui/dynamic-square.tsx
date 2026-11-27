@@ -24,7 +24,7 @@ function seededDelay(index: number, duration: number): number {
 
 /**
  * Refined Material 3 Primary Container adaptation of DynamicSquare.
- * Includes case-aware TextScramble on the tag and event title on load and card hover.
+ * Includes case-aware TextScramble on the tag and event title plus a kinetic hover CTA.
  */
 export function DynamicSquare({
   title,
@@ -70,10 +70,19 @@ export function DynamicSquare({
 
       <Link
         href={buttonHref}
-        className="m3-state-layer relative z-20 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-m3-primary px-5 text-sm font-bold text-m3-on-primary transition-[border-radius,transform] duration-200 hover:rounded-[18px] active:scale-[0.98]"
+        className="group relative z-20 inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-m3-primary px-5 text-sm font-bold text-m3-on-primary transition-[border-radius,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:rounded-[18px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.28)] active:scale-[0.98]"
       >
-        <span>{buttonText}</span>
-        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full"
+        />
+        <span className="relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-0.5">
+          {buttonText}
+        </span>
+        <ArrowUpRight
+          className="relative h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
       </Link>
     </div>
   );

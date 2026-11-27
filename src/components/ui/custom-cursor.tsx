@@ -7,18 +7,17 @@ const INTERACTIVE_SELECTOR =
 const TEXT_INPUT_SELECTOR = 'input, textarea, [contenteditable="true"]';
 
 /**
- * Cute, Rounded Frosted-Glass Duotone Mac-Style Cursor:
- * - Works reliably on all desktop mice/trackpads (including touchscreen Windows laptops
- *   and DevTools viewport switching from mobile back to desktop).
- * - Automatically disables on viewports < 768px, reduced motion, or real touch input.
+ * Refined Frosted-Glass Duotone Mac-Style Cursor:
+ * - Zero stray background aura bubble; just the sculpted frosted-glass pointer,
+ *   crisp inner specular ridge, white Google rim, and subtle 4-color Google micro-dots on hover.
+ * - Softly scales + tilts on interactive elements and emits a crisp tip pulse on click.
+ * - Auto-disables on viewports < 768px, reduced motion, or real touch input.
  */
 export function CustomCursor() {
   const pointerRef = useRef<HTMLDivElement | null>(null);
-  const auraRef = useRef<HTMLDivElement | null>(null);
   const pulseRef = useRef<HTMLDivElement | null>(null);
   const [enabled, setEnabled] = useState(false);
 
-  // 1. Track desktop eligibility dynamically (works across DevTools mobile <-> desktop toggles)
   useEffect(() => {
     const anyFine = window.matchMedia("(any-pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,7 +43,6 @@ export function CustomCursor() {
     };
   }, []);
 
-  // 2. Attach pointer listeners whenever enabled === true
   useEffect(() => {
     if (!enabled) {
       document.documentElement.classList.remove("has-custom-cursor");
@@ -58,32 +56,23 @@ export function CustomCursor() {
 
     let mouseX = -100;
     let mouseY = -100;
-    let auraX = -100;
-    let auraY = -100;
     let rafId = 0;
 
     const sync = () => {
       const pointer = pointerRef.current;
-      const aura = auraRef.current;
-      if (!pointer || !aura) return;
+      if (!pointer) return;
 
       const show = visible && !overInput;
       pointer.style.opacity = show ? "1" : "0";
-      aura.style.opacity = show && interactive ? "1" : "0";
 
       const scale = pressed ? 0.88 : interactive ? 1.08 : 1;
       const rotate = pressed ? -9 : interactive ? -5 : 0;
 
       pointer.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-3.5px, -3px) rotate(${rotate}deg) scale(${scale})`;
       pointer.dataset.interactive = interactive ? "true" : "false";
-
-      const auraScale = pressed ? 0.78 : interactive ? 1 : 0.65;
-      aura.style.transform = `translate3d(${auraX}px, ${auraY}px, 0) translate(-50%, -50%) scale(${auraScale})`;
     };
 
     const tick = () => {
-      auraX += (mouseX - auraX) * 0.18;
-      auraY += (mouseY - auraY) * 0.18;
       sync();
       rafId = window.requestAnimationFrame(tick);
     };
@@ -106,8 +95,6 @@ export function CustomCursor() {
       }
       if (!visible) {
         visible = true;
-        auraX = e.clientX;
-        auraY = e.clientY;
         document.documentElement.classList.add("has-custom-cursor");
       }
       mouseX = e.clientX;
@@ -163,17 +150,10 @@ export function CustomCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] hidden overflow-hidden md:block"
     >
-      {/* Compact 20px frosted trailing halo that blooms gently over links & buttons */}
-      <div
-        ref={auraRef}
-        style={{ opacity: 0 }}
-        className="m3-cursor-aura fixed left-0 top-0 h-5 w-5 rounded-full transition-opacity duration-200 will-change-transform"
-      />
-
       {/* Crisp click ripple ring at exact pointer tip */}
       <div
         ref={pulseRef}
-        className="m3-cursor-pulse fixed left-0 top-0 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+        className="m3-cursor-pulse fixed left-0 top-0 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
       />
 
       {/* Cute Soft-Rounded Frosted-Glass Duotone Mac Pointer */}
@@ -213,10 +193,10 @@ export function CustomCursor() {
             strokeLinecap="round"
           />
           <g className="m3-pointer-google-dots">
-            <circle cx="17.8" cy="20.6" r="1.45" fill="#4285F4" />
-            <circle cx="21.2" cy="19.6" r="1.45" fill="#EA4335" />
-            <circle cx="23.4" cy="17.0" r="1.45" fill="#FBBC04" />
-            <circle cx="19.8" cy="23.2" r="1.45" fill="#34A853" />
+            <circle cx="17.8" cy="20.6" r="1.4" fill="#4285F4" />
+            <circle cx="21.0" cy="19.6" r="1.4" fill="#EA4335" />
+            <circle cx="23.1" cy="17.1" r="1.4" fill="#FBBC04" />
+            <circle cx="19.7" cy="23.1" r="1.4" fill="#34A853" />
           </g>
         </svg>
       </div>

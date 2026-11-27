@@ -247,7 +247,7 @@ html.dark[data-seed="yellow"] {
   background-color: currentColor;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m3-state-layer:hover::after {
@@ -383,6 +383,10 @@ a {
 
 .m3-duotone-pointer {
   filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.32));
+}
+
+.m3-duotone-pointer[data-interactive="true"] {
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent));
 }
 
 html.dark .m3-duotone-pointer {

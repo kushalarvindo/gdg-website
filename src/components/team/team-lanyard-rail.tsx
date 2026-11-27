@@ -1628,8 +1628,8 @@ export function TeamLanyardRail({
                     "0 3px 6px color-mix(in oklab, var(--md-sys-color-on-surface) 18%, transparent)",
                 }}
               >
-                <span className="absolute left-1/2 top-1 size-1 -translate-x-1/2 rounded-full bg-m3-on-surface/35" />
-                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-m3-on-surface/35" />
+                <span className="absolute left-1/2 top-1 size-1 -translate-x-1/2 rounded-full bg-m3-on-surface opacity-35" />
+                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-m3-on-surface opacity-35" />
               </div>
             ))}
         </div>
@@ -1786,7 +1786,7 @@ export function TeamLanyardRail({
                     ref={(node) => {
                       cords.current[i] = node;
                     }}
-                    className="absolute block w-[1.5px] bg-m3-on-surface/60"
+                    className="absolute block w-[1.5px] bg-m3-on-surface opacity-60"
                     style={{
                       left: W / 2 - 0.75,
                       top: reelTop + g.reel * 0.82,
@@ -1977,7 +1977,7 @@ export function TeamLanyardRail({
               className={`h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-m3-primary motion-reduce:transition-none ${
                 centerIndex === i
                   ? "w-6 bg-m3-primary"
-                  : "w-1.5 bg-m3-on-surface-variant/30 hover:bg-m3-on-surface-variant/55"
+                  : "w-1.5 bg-m3-on-surface-variant opacity-35 hover:opacity-65"
               }`}
             />
           ))}
