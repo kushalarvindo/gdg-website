@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Use the four Google colour dots in the top bar to test live Material You Dynamic Color switching in both Dark and Light themes, or press `⌘K` / `Ctrl+K` for Quick Jump.
+Open [http://localhost:3000](http://localhost:3000). Click the paintbrush button in the top-right bar to switch background modes, colour seeds, and dark/light themes, or press `⌘K` / `Ctrl+K` for Quick Jump.
 
 ## Open-Source & Design Credits
 - Design System: [Material Design 3 Expressive](https://m3.material.io/get-started) ([Color Roles](https://m3.material.io/styles/color/roles), [Shape Principles](https://m3.material.io/styles/shape/overview-principles), [Motion Physics](https://m3.material.io/styles/motion/overview/how-it-works))
