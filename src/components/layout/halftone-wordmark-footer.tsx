@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { HoverPreviewTrigger, type HoverPreviewMeta } from "@/components/ui/hover-preview";
 import { useTheme } from "next-themes";
 import { useMaterialSeed } from "@/components/layout/theme-provider";
 
@@ -15,6 +16,69 @@ export interface FooterColumn {
   title: string;
   links: FooterLink[];
 }
+
+const FOOTER_PREVIEWS: Record<string, HoverPreviewMeta> = {
+  Home: {
+    title: "GDG on Campus · Home",
+    subtitle: "Hero showcase, live next-event countdown, and chapter recaps.",
+    badge: "Page",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=840&q=75",
+  },
+  Events: {
+    title: "Community Events",
+    subtitle: "12 workshops, study jams, and hackathons with Quick Peek & Season Timeline.",
+    badge: "Page",
+    image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=840&q=75",
+  },
+  Team: {
+    title: "Meet the Builders",
+    subtitle: "Interactive 3D lanyard badge rail and vertical leads directory.",
+    badge: "Page",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=840&q=75",
+  },
+  "AI & ML": {
+    title: "AI & ML Track",
+    subtitle: "Gemini API agent labs, RAG pipelines, and applied ML study jams.",
+    badge: "Track",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=840&q=75",
+  },
+  Cloud: {
+    title: "Cloud & DevSecOps",
+    subtitle: "Containers, Cloud Run deploys, and shipping secure student apps.",
+    badge: "Track",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=840&q=75",
+  },
+  "Web & UI": {
+    title: "Web & UI Track",
+    subtitle: "Material 3 Expressive interfaces, Next.js, and design systems.",
+    badge: "Track",
+    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=840&q=75",
+  },
+  Android: {
+    title: "Android & Compose",
+    subtitle: "Jetpack Compose spring motion, Kotlin, and adaptive mobile UI.",
+    badge: "Track",
+    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=840&q=75",
+  },
+  "GDG Chapter Portal": {
+    title: "Official GDG Chapter Portal",
+    subtitle: "Browse chapter announcements and upcoming RVCE sessions on gdg.community.dev.",
+    badge: "External",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=840&q=75",
+  },
+  GitHub: {
+    title: "GDG RVCE GitHub",
+    subtitle: "Starter repos, workshop templates, and open-source student builds.",
+    badge: "External",
+    image: "https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=840&q=75",
+  },
+  LinkedIn: {
+    title: "GDG RVCE LinkedIn",
+    subtitle: "Event highlights, speaker spotlights, and campus community updates.",
+    badge: "External",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=840&q=75",
+  },
+};
 
 const COLUMNS: FooterColumn[] = [
   {
@@ -468,23 +532,33 @@ export function HalftoneWordmarkFooter() {
                 <ul className="space-y-2">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      {l.external ? (
-                        <a
-                          href={l.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-m3-on-surface transition-colors hover:text-m3-primary"
-                        >
-                          {l.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={l.href}
-                          className="text-m3-on-surface transition-colors hover:text-m3-primary"
-                        >
-                          {l.label}
-                        </Link>
-                      )}
+                      <HoverPreviewTrigger
+                        preview={
+                          FOOTER_PREVIEWS[l.label] ?? {
+                            title: l.label,
+                            subtitle: "Explore GDG on Campus RVCE.",
+                            image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=840&q=75",
+                          }
+                        }
+                      >
+                        {l.external ? (
+                          <a
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-m3-on-surface transition-colors hover:text-m3-primary"
+                          >
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={l.href}
+                            className="text-m3-on-surface transition-colors hover:text-m3-primary"
+                          >
+                            {l.label}
+                          </Link>
+                        )}
+                      </HoverPreviewTrigger>
                     </li>
                   ))}
                 </ul>

@@ -10,6 +10,7 @@ import { CommunityMarquee } from "@/components/ui/marquee";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { DynamicSquare } from "@/components/ui/dynamic-square";
 import { FrostedGlassDock } from "@/components/ui/frosted-glass-dock";
+import { HoverPreviewTrigger } from "@/components/ui/hover-preview";
 import { M3CookieBadge, M3CloverMark } from "@/components/ui/m3-shapes";
 import { M3Reveal } from "@/components/ui/m3-reveal";
 import { EventCountdown } from "@/components/home/event-countdown";
@@ -24,12 +25,12 @@ export default function HomePage() {
   return (
     <div className="pb-10">
       {/* Pure Material 3 Expressive Hero — Every text block animates crisply on load */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:pt-16">
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-12 lg:pt-16">
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
           <M3Reveal className="lg:col-span-7">
             <SpotlightCard className="m3-glass-card h-full rounded-[32px] border border-m3-outline-variant">
-              <div className="relative flex h-full flex-col justify-between p-7 sm:p-9 lg:p-10">
-                <div className="mb-6 flex items-center justify-between gap-4">
+              <div className="relative flex h-full flex-col justify-between p-5 sm:p-9 lg:p-10">
+                <div className="mb-4 flex items-center justify-between gap-4 sm:mb-6">
                   <span className="inline-flex items-center gap-2 rounded-full bg-m3-surface-high px-4 py-1.5 font-mono text-xs font-semibold text-m3-on-surface">
                     <M3CloverMark className="h-3.5 w-3.5 text-m3-primary" />
                     <TextScramble replayOnHover>GDG on Campus · RVCE</TextScramble>
@@ -49,9 +50,9 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-5">
-                  <h1 className="text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-m3-on-surface min-[400px]:text-[2.55rem] sm:text-6xl lg:text-[4rem]">
+                  <h1 className="text-[1.92rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-m3-on-surface min-[400px]:text-[2.38rem] sm:text-6xl lg:text-[4rem]">
                     <TextRoll className="block">Build Together.</TextRoll>
-                    <span className="mt-2 inline-block rounded-[20px] bg-m3-primary-container px-4 py-1 text-m3-on-primary-container">
+                    <span className="mt-2 inline-block rounded-[16px] bg-m3-primary-container px-3.5 py-1 text-m3-on-primary-container sm:rounded-[20px] sm:px-4">
                       <BlurReveal as="span" trigger="mount" delay={0.18} stagger={0.06}>
                         Ship on Campus.
                       </BlurReveal>
@@ -69,7 +70,7 @@ export default function HomePage() {
                   </BlurReveal>
                 </div>
 
-                <div className="mt-8 space-y-6">
+                <div className="mt-6 space-y-4 sm:mt-8 sm:space-y-6">
                   <div className="flex flex-wrap items-center gap-3">
                     <InteractiveHoverButton
                       text="Explore Events"
@@ -84,7 +85,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Interactive Track Chips linking directly to filtered Events */}
-                  <div className="flex flex-wrap gap-2 border-t border-m3-outline-variant pt-5">
+                  <div className="flex flex-wrap gap-1.5 border-t border-m3-outline-variant pt-4 sm:gap-2 sm:pt-5">
                     {[
                       { label: "Cloud", track: "Cloud", accent: "blue" as const },
                       { label: "Web & UI", track: "Web & UI", accent: "red" as const },
@@ -95,7 +96,7 @@ export default function HomePage() {
                         key={pillar.label}
                         href={`/events?track=${encodeURIComponent(pillar.track)}`}
                         className={cn(
-                          "m3-state-layer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold transition-[border-radius,transform] duration-200 hover:-translate-y-0.5 hover:rounded-[12px]",
+                          "m3-state-layer inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold transition-[border-radius,transform] duration-200 hover:-translate-y-0.5 hover:rounded-[12px] sm:px-3.5 sm:py-1.5 sm:text-[11px]",
                           M3_TRACK_TONES[pillar.accent].chip
                         )}
                       >
@@ -325,10 +326,19 @@ export default function HomePage() {
                             {event.venue}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-bold">
-                          Event details
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
+                        <HoverPreviewTrigger
+                          preview={{
+                            title: event.title,
+                            subtitle: event.tagline,
+                            badge: `${event.dateLabel} · ${event.track}`,
+                            image: event.image,
+                          }}
+                        >
+                          <span className="inline-flex items-center gap-1 text-xs font-bold">
+                            Event details
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                        </HoverPreviewTrigger>
                       </div>
                     </Link>
                   </SpotlightCard>
