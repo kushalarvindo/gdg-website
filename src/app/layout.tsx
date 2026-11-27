@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Silkscreen } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { MaterialLoader } from "@/components/layout/material-loader";
 import { CommandPalette } from "@/components/layout/command-palette";
@@ -8,6 +8,7 @@ import { CustomCursor } from "@/components/ui/custom-cursor";
 import { FractalDotGrid } from "@/components/ui/fractal-dot-grid";
 import { Navbar } from "@/components/layout/navbar";
 import { HalftoneWordmarkFooter } from "@/components/layout/halftone-wordmark-footer";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -24,13 +25,6 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const silkscreen = Silkscreen({
-  subsets: ["latin"],
-  variable: "--font-pixel",
-  weight: ["400", "700"],
-  display: "swap",
-});
-
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F6F8FC" },
@@ -39,7 +33,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gdg-rvce.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "GDG on Campus · RV College of Engineering",
     template: "%s · GDG on Campus RVCE",
@@ -72,7 +66,7 @@ export default function RootLayout({
       lang="en"
       data-seed="blue"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} ${silkscreen.variable}`}
+      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />

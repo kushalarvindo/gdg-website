@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { Github, Linkedin, Globe } from "lucide-react";
 import type { TeamMember } from "@/data/team";
 import { SpotlightCard } from "@/components/ui/spotlight";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 interface GlassmorphismProfileCardProps {
@@ -28,7 +29,7 @@ export function GlassmorphismProfileCard({
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="h-[72px] w-[72px] overflow-hidden rounded-[22px] border-2 border-m3-surface-lowest bg-m3-surface-highest transition-[border-radius,transform] duration-300 group-hover:scale-105 group-hover:rounded-full">
-                <img
+                <ResilientImage
                   src={member.avatar}
                   alt={`${member.name} — ${member.role}`}
                   loading="lazy"

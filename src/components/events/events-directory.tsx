@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import {
   Search,
@@ -35,6 +35,7 @@ import {
 import { EventQuickPeek } from "@/components/events/event-quick-peek";
 import { SpotlightCard } from "@/components/ui/spotlight";
 import { TextScramble } from "@/components/ui/text-scramble";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 const STATUS_FILTERS: { id: "all" | EventStatus; label: string }[] = [
@@ -63,6 +64,8 @@ const GOOGLE_TRACK_COLOR: Record<EventTrack, string> = {
 };
 
 export function EventsDirectory() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | EventStatus>("all");
@@ -71,7 +74,7 @@ export function EventsDirectory() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [peekEvent, setPeekEvent] = useState<GdgEvent | null>(null);
 
-  // Sync ?track= query parameter from Home or Footer links
+  // Sync URL query params -> local state on initial load or link navigation
   useEffect(() => {
     const paramTrack = searchParams.get("track");
     if (
@@ -79,8 +82,60 @@ export function EventsDirectory() {
       TRACK_FILTERS.includes(paramTrack as "All" | EventTrack)
     ) {
       setTrack(paramTrack as "All" | EventTrack);
+    } else if (!paramTrack) {
+      setTrack("All");
+    }
+
+    const paramStatus = searchParams.get("status");
+    if (paramStatus === "upcoming" || paramStatus === "past") {
+      setStatus(paramStatus);
+    } else if (!paramStatus) {
+      setStatus("all");
+    }
+
+    const paramSeries = searchParams.get("series");
+    if (paramSeries && EVENT_SERIES.includes(paramSeries)) {
+      setSeries(paramSeries);
+    } else if (!paramSeries) {
+      setSeries("All Series");
+    }
+
+    const paramView = searchParams.get("view");
+    if (
+      paramView === "grid" ||
+      paramView === "timeline" ||
+      paramView === "list"
+    ) {
+      setViewMode(paramView);
+    } else if (!paramView) {
+      setViewMode("grid");
     }
   }, [searchParams]);
+
+  const updateUrlParams = useCallback(
+    (overrides: {
+      status?: "all" | EventStatus;
+      track?: "All" | EventTrack;
+      series?: string;
+      view?: ViewMode;
+    }) => {
+      const nextStatus = overrides.status ?? status;
+      const nextTrack = overrides.track ?? track;
+      const nextSeries = overrides.series ?? series;
+      const nextView = overrides.view ?? viewMode;
+
+      const params = new URLSearchParams();
+      if (nextStatus !== "all") params.set("status", nextStatus);
+      if (nextTrack !== "All") params.set("track", nextTrack);
+      if (nextSeries !== "All Series") params.set("series", nextSeries);
+      if (nextView !== "grid") params.set("view", nextView);
+
+      const qs = params.toString();
+      const target = qs ? `${pathname}?${qs}` : pathname;
+      router.replace(target, { scroll: false });
+    },
+    [pathname, router, series, status, track, viewMode]
+  );
 
   const featuredNext = useMemo(
     () => EVENTS.find((e) => e.status === "upcoming" && e.featured) ?? EVENTS[0],
@@ -141,6 +196,7 @@ export function EventsDirectory() {
     setStatus("all");
     setTrack("All");
     setSeries("All Series");
+    updateUrlParams({ status: "all", track: "All", series: "All Series" });
   };
 
   // Stable key for smooth, non-jumping crossfade when switching views/filters
@@ -211,10 +267,11 @@ export function EventsDirectory() {
 
             {/* Perforated Visual Stub */}
             <div className="relative min-h-[200px] border-t border-dashed border-m3-outline-variant lg:col-span-5 lg:border-l lg:border-t-0">
-              <img
-            decoding="async"
+              <ResilientImage
+                decoding="async"
                 src={featuredNext.image}
                 alt={featuredNext.imageAlt}
+                fallbackLabel={featuredNext.code}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -278,7 +335,10 @@ export function EventsDirectory() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setStatus(item.id)}
+                    onClick={() => {
+                      setStatus(item.id);
+                      updateUrlParams({ status: item.id });
+                    }}
                     aria-pressed={active}
                     className={cn(
                       "m3-state-layer inline-flex flex-1 items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold transition-colors sm:flex-initial sm:px-4",
@@ -313,7 +373,10 @@ export function EventsDirectory() {
                   <button
                     key={id}
                     type="button"
-                    onClick={() => setViewMode(id)}
+                    onClick={() => {
+                      setViewMode(id);
+                      updateUrlParams({ view: id });
+                    }}
                     aria-pressed={active}
                     aria-label={label}
                     title={label}
@@ -349,7 +412,10 @@ export function EventsDirectory() {
                 <button
                   key={item}
                   type="button"
-                  onClick={() => setTrack(item)}
+                  onClick={() => {
+                    setTrack(item);
+                    updateUrlParams({ track: item });
+                  }}
                   aria-pressed={active}
                   className={cn(
                     "m3-state-layer inline-flex shrink-0 items-center gap-1.5 border px-3.5 py-2 text-xs font-bold transition-[border-radius,background-color] duration-200 sm:py-1.5",
@@ -407,7 +473,10 @@ export function EventsDirectory() {
                 <button
                   key={item}
                   type="button"
-                  onClick={() => setSeries(item)}
+                  onClick={() => {
+                    setSeries(item);
+                    updateUrlParams({ series: item });
+                  }}
                   aria-pressed={active}
                   className={cn(
                     "shrink-0 rounded-full px-3 py-1 font-mono text-[11px] font-bold transition-colors",

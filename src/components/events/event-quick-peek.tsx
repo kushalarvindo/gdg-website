@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { GdgEvent } from "@/data/events";
 import { downloadEventIcs } from "@/lib/ics";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 interface EventQuickPeekProps {
@@ -92,10 +93,11 @@ export function EventQuickPeek({ event, onClose }: EventQuickPeekProps) {
 
             {/* Header Image + Close */}
             <div className="relative h-44 shrink-0 overflow-hidden bg-m3-surface-highest sm:h-48">
-              <img
-            decoding="async"
+              <ResilientImage
+                decoding="async"
                 src={event.image}
                 alt={event.imageAlt}
+                fallbackLabel={event.code}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />

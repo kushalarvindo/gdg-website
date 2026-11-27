@@ -18,6 +18,7 @@ import { EventPassCard } from "@/components/events/event-pass-card";
 import { BlurReveal } from "@/components/ui/blur-reveal";
 import { TextScramble } from "@/components/ui/text-scramble";
 import { M3Reveal } from "@/components/ui/m3-reveal";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -111,10 +112,11 @@ export default async function EventDetailPage({
           </div>
 
           <div className="relative min-h-[260px] bg-m3-surface-highest lg:col-span-5">
-            <img
-            decoding="async"
+            <ResilientImage
+              decoding="async"
               src={event.image}
               alt={event.imageAlt}
+              fallbackLabel={event.code}
               className="h-full w-full object-cover"
             />
           </div>

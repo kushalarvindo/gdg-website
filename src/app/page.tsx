@@ -15,6 +15,7 @@ import { M3CookieBadge, M3CloverMark } from "@/components/ui/m3-shapes";
 import { M3Reveal } from "@/components/ui/m3-reveal";
 import { EventCountdown } from "@/components/home/event-countdown";
 import { RecapShowcase } from "@/components/home/recap-showcase";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 export default function HomePage() {
@@ -66,7 +67,7 @@ export default function HomePage() {
                     stagger={0.018}
                     className="max-w-xl text-base leading-relaxed text-m3-on-surface-variant sm:text-lg"
                   >
-                    We're a student-run developer community at RV College of Engineering. Come hang out at weekend study jams, break things in AI and Cloud labs, and ship real projects with folks from across branches.
+                    We&apos;re a student-run developer community at RV College of Engineering. Come hang out at weekend study jams, break things in AI and Cloud labs, and ship real projects with folks from across branches.
                   </BlurReveal>
                 </div>
 
@@ -175,7 +176,7 @@ export default function HomePage() {
             <div className="space-y-2">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-m3-primary">
                 <M3CloverMark className="h-3.5 w-3.5" />
-                <TextScramble>What's coming up</TextScramble>
+                <TextScramble>What&apos;s coming up</TextScramble>
               </span>
               <h2
                 id="upcoming-heading"
@@ -204,10 +205,11 @@ export default function HomePage() {
                   className="group grid md:grid-cols-12"
                 >
                   <div className="relative min-h-[240px] overflow-hidden bg-m3-surface-highest md:col-span-6">
-                    <img
+                    <ResilientImage
                       src={nextFlagship.image}
                       alt={nextFlagship.imageAlt}
                       loading="lazy"
+                      fallbackLabel={nextFlagship.track}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>

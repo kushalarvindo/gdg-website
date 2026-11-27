@@ -13,7 +13,6 @@ const config: Config = {
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
-        pixel: ["var(--font-pixel)", "ui-monospace", "monospace"],
       },
       colors: {
         gdg: {

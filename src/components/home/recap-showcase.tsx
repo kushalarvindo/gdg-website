@@ -7,6 +7,7 @@ import { ArrowUpRight, Maximize2, X, ChevronLeft, ChevronRight, Layers } from "l
 import { LATEST_RECAP, type RecapPhoto } from "@/data/community";
 import { BlurReveal } from "@/components/ui/blur-reveal";
 import { TextScramble } from "@/components/ui/text-scramble";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 /**
@@ -178,10 +179,11 @@ export function RecapShowcase() {
                   style={{ zIndex }}
                   className="absolute inset-0 overflow-hidden rounded-[28px] border-2 border-m3-outline-variant bg-m3-surface-container shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary"
                 >
-                  <img
+                  <ResilientImage
                     src={photo.image}
                     alt={photo.alt}
                     loading="lazy"
+                    fallbackLabel={photo.title}
                     className="h-full w-full object-cover"
                   />
                   {isFront && (
@@ -219,9 +221,10 @@ export function RecapShowcase() {
               className="relative w-full max-w-3xl overflow-hidden rounded-[32px] border border-m3-outline-variant bg-m3-surface-high text-m3-on-surface shadow-2xl"
             >
               <div className="relative aspect-[16/10] w-full bg-black">
-                <img
+                <ResilientImage
                   src={activeLightbox.image}
                   alt={activeLightbox.alt}
+                  fallbackLabel={activeLightbox.title}
                   className="h-full w-full object-cover"
                 />
                 <button

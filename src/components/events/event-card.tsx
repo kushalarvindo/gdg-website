@@ -6,6 +6,7 @@ import { Calendar, Clock, MapPin, ArrowUpRight, Eye } from "lucide-react";
 import type { GdgEvent } from "@/data/events";
 import { SpotlightCard } from "@/components/ui/spotlight";
 import { TextScramble } from "@/components/ui/text-scramble";
+import { ResilientImage } from "@/components/ui/resilient-image";
 import { cn, M3_TRACK_TONES } from "@/lib/utils";
 
 interface EventCardProps {
@@ -35,11 +36,12 @@ export function EventCard({ event, onQuickPeek }: EventCardProps) {
       {/* Main clickable card body */}
       <Link href={`/events/${event.slug}`} className="flex flex-1 flex-col">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-m3-surface-highest">
-          <img
+          <ResilientImage
             decoding="async"
             src={event.image}
             alt={event.imageAlt}
             loading="lazy"
+            fallbackLabel={event.track}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
